@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Rent & Share</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="logo">Rent & Share</a>
+      <div class="nav-links">
+        <a href="/login.html" class="btn btn-ghost">Login</a>
+        <a href="/register.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container py-5">
+    <div class="auth-card">
+      <h2 class="auth-title">Login</h2>
+      <p class="auth-description">Enter your credentials to access your account</p>
+      
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your.email@example.com" required>
+        </div>
+        
+        <div class="form-group">
+          <div class="flex-between">
+            <label for="password">Password</label>
+            <a href="#" class="forgot-password">Forgot password?</a>
+          </div>
+          <input type="password" id="password" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+        
+        <div class="auth-footer">
+          Don't have an account? <a href="/register.html" class="text-primary">Register</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+    
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+    
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+    
+      const data = await res.json();
+      if (res.ok) {
+        alert(`Welcome, ${data.name}`);
+        window.location.href = '/home.html';
+      } else {
+        alert(data.message);
+      }
+    });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent Out Items - Rent & Share</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/home.html" class="logo">Rent & Share</a>
+      <div class="nav-links">
+        <a href="/home.html" class="nav-link">Home</a>
+        <a href="/about.html" class="nav-link">About Us</a>
+        <a href="/contact.html" class="nav-link">Contact Us</a>
+        <button id="logoutBtn" class="btn btn-ghost btn-logout">
+          <span class="logout-icon">→</span> Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container py-5">
+    <h1 class="page-title">Rent Out Your Items</h1>
+    <p class="page-subtitle">List your items for others to borrow</p>
+    
+    <div class="content-wrapper">
+      <section class="item-form-section">
+        <div class="card">
+          <h3>Add a New Item</h3>
+          <form id="addItemForm" class="item-form">
+            <div class="form-group">
+              <label for="itemName">Item Name</label>
+              <input type="text" id="itemName" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="itemDescription">Description</label>
+              <textarea id="itemDescription" rows="3" required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="itemPrice">Price per day (INR)</label>
+              <input type="number" id="itemPrice" min="0.01" step="0.01" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="itemImage">Image URL</label>
+              <input type="url" id="itemImage" placeholder="https://example.com/image.jpg">
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">Add Item</button>
+          </form>
+        </div>
+      </section>
+      
+      <section class="my-items-section">
+        <h3>My Listed Items</h3>
+        <div id="myItemsList" class="items-grid">
+          <!-- Items will be loaded here -->
+          <div class="empty-state">
+            <p>You haven't listed any items yet.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById('addItemForm');
+    const myItemsList = document.getElementById('myItemsList');
+  
+    async function loadItems() {
+      try {
+        const res = await fetch('http://localhost:3000/api/items/list');
+        const items = await res.json();
+  
+        // Filter items by user if needed in the future
+        if (!items.length) {
+          myItemsList.innerHTML = '<div class="empty-state"><p>You haven\'t listed any items yet.</p></div>';
+          return;
+        }
+  
+        myItemsList.innerHTML = '';
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.classList.add('item-card');
+  
+          card.innerHTML = `
+            <div class="item-image">
+              <img src="${item.image_url || 'https://via.placeholder.com/300x200'}" alt="${item.name}">
+            </div>
+            <div class="item-details">
+              <h4>${item.name}</h4>
+              <p class="item-price">₹${item.price}/day</p>
+              <p class="item-description">${item.description}</p>
+            </div>
+          `;
+  
+          myItemsList.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Failed to load items:', err);
+        myItemsList.innerHTML = '<div class="error-state"><p>Error loading your items.</p></div>';
+      }
+    }
+  
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+  
+      const item = {
+        name: document.getElementById('itemName').value,
+        description: document.getElementById('itemDescription').value,
+        price: document.getElementById('itemPrice').value,
+        image_url: document.getElementById('itemImage').value
+      };
+  
+      try {
+        const res = await fetch('http://localhost:3000/api/items/add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(item)
+        });
+  
+        const result = await res.json();
+        alert(result.message || 'Item added!');
+        form.reset();
+        loadItems();
+      } catch (err) {
+        console.error('Failed to add item:', err);
+        alert('Something went wrong while adding the item.');
+      }
+    });
+  
+    document.addEventListener('DOMContentLoaded', loadItems);
+    const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      // Clear stored session or token
+      localStorage.removeItem('user');      // or 'token'
+      sessionStorage.clear();               // if using sessionStorage
+      window.location.href = '/login.html';
+    });
+  }
+  </script>
+    <footer class="footer" >
+      <div class="fcontainer1">
+        <div class="frow1">
+          <div class="footer-col">
+            <h4>Links</h4>
+            <ul> 
+              <li><a href="home.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="rent-out.html">Rent Out</a></li>
+              <li><a href="borrow.html">Borrow</a></li>
+              
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Get Help</h4>
+            <ul>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms & Condition</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul>
+              <li><a href="#">Email:support@rentandshare.com</a></li>
+              <li><a href="#">Contact Number:+1 (555) 123-4567</a></li>
+              <li><a href="#"></a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+   
+  
+</body>
+</html>

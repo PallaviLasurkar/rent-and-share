@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Rent and Share</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="logo">Rent and Share</a>
+      <div class="nav-links" id="nav-container">
+        <a href="/home.html" class="nav-link active">Home</a>
+        <a href="/about.html" class="nav-link">About Us</a>
+        <a href="/contact.html" class="nav-link">Contact Us</a>
+        <button id="logoutBtn" class="btn btn-ghost btn-logout">
+          <span class="logout-icon">→</span> Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  <div class="container py-5">
+    <div class="contact-header">
+      <h1 class="page-title">Contact Us</h1>
+      <p class="page-subtitle">Get in touch with our team</p>
+    </div>
+    
+    <div class="contact-container">
+      <div class="contact-form-section">
+        <div class="card">
+          <h3>Send us a message</h3>
+          <form id="contactForm" class="contact-form">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <input type="text" id="contactSubject" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="contact-info-section">
+        <div class="card">
+          <h3>Contact Information</h3>
+          
+          <div class="contact-info">
+            <div class="contact-method">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-details">
+                <h4>Email</h4>
+                <p>support@rentandshare.com</p>
+              </div>
+            </div>
+            
+            <div class="contact-method">
+              <div class="contact-icon">📞</div>
+              <div class="contact-details">
+                <h4>Phone</h4>
+                <p>+1 (555) 123-4567</p>
+              </div>
+            </div>
+            
+            <div class="contact-method">
+              <div class="contact-icon">📍</div>
+              <div class="contact-details">
+                <h4>Office</h4>
+                <p>123 Sharing Street<br>Community City, CS 12345<br>United States</p>
+              </div>
+            </div>
+            
+            <div class="contact-method">
+              <div class="contact-icon">⏰</div>
+              <div class="contact-details">
+                <h4>Business Hours</h4>
+                <p>Monday - Friday: 9am - 5pm<br>Saturday: 10am - 2pm<br>Sunday: Closed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card mt-4">
+          <h3>FAQ</h3>
+          <div class="faq-section">
+            <div class="faq-item">
+              <h4>How does renting work?</h4>
+              <p>Browse items, request to rent for specific dates, and arrange pickup/delivery with the owner.</p>
+            </div>
+            <div class="faq-item">
+              <h4>What if an item gets damaged?</h4>
+              <p>Our protection policy covers damages. Contact support immediately if any issues arise.</p>
+            </div>
+            <div class="faq-item">
+              <h4>How do I get paid for my rentals?</h4>
+              <p>Payments are processed after the rental period begins and deposited to your linked account.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById('contactName').value,
+        email: document.getElementById('contactEmail').value,
+        subject: document.getElementById('contactSubject').value,
+        message: document.getElementById('contactMessage').value
+      };
+
+      try {
+        const response = await fetch("http://localhost:3000/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          alert(result.message);
+          document.getElementById("contactForm").reset();
+        } else {
+          alert(result.error || "Something went wrong.");
+        }
+      } catch (error) {
+        console.error("Error submitting contact form:", error);
+        alert("Failed to send message. Please try again later.");
+      }
+    });
+    const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      // Clear stored session or token
+      localStorage.removeItem('user');      // or 'token'
+      sessionStorage.clear();               // if using sessionStorage
+
+      window.location.href = '/login.html';
+    });
+  }
+  </script>
+    <footer class="footer" >
+      <div class="fcontainer1">
+        <div class="frow1">
+          <div class="footer-col">
+            <h4>Links</h4>
+            <ul> 
+              <li><a href="home.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="rent-out.html">Rent Out</a></li>
+              <li><a href="borrow.html">Borrow</a></li>
+              
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Get Help</h4>
+            <ul>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms & Condition</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact Us</h4>
+            <ul>
+              <li><a href="#">Email:support@rentandshare.com</a></li>
+              <li><a href="#">Contact Number:+1 (555) 123-4567</a></li>
+              <li><a href="#"></a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
