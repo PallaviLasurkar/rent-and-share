@@ -67,16 +67,16 @@
       </section>
     </div>
   </div>
+
   <script>
     const form = document.getElementById('addItemForm');
     const myItemsList = document.getElementById('myItemsList');
   
     async function loadItems() {
       try {
-        const res = await fetch('http://localhost:3000/api/items/list');
+        const res = await fetch('/api/items/list');
         const items = await res.json();
   
-        // Filter items by user if needed in the future
         if (!items.length) {
           myItemsList.innerHTML = '<div class="empty-state"><p>You haven\'t listed any items yet.</p></div>';
           return;
@@ -117,7 +117,7 @@
       };
   
       try {
-        const res = await fetch('http://localhost:3000/api/items/add', {
+        const res = await fetch('/api/items/add', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(item)
@@ -134,61 +134,59 @@
     });
   
     document.addEventListener('DOMContentLoaded', loadItems);
+
     const logoutBtn = document.getElementById('logoutBtn');
-  if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-      // Clear stored session or token
-      localStorage.removeItem('user');      // or 'token'
-      sessionStorage.clear();               // if using sessionStorage
-      window.location.href = '/login.html';
-    });
-  }
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('user');
+        sessionStorage.clear();
+        window.location.href = '/login.html';
+      });
+    }
   </script>
-    <footer class="footer" >
-      <div class="fcontainer1">
-        <div class="frow1">
-          <div class="footer-col">
-            <h4>Links</h4>
-            <ul> 
-              <li><a href="home.html">Home</a></li>
-              <li><a href="about.html">About</a></li>
-              <li><a href="contact.html">Contact</a></li>
-              <li><a href="rent-out.html">Rent Out</a></li>
-              <li><a href="borrow.html">Borrow</a></li>
-              
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Get Help</h4>
-            <ul>
-              <li><a href="#">FAQ</a></li>
-              <li><a href="#">Privacy Policy</a></li>
-              <li><a href="#">Terms & Condition</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Contact Us</h4>
-            <ul>
-              <li><a href="#">Email:support@rentandshare.com</a></li>
-              <li><a href="#">Contact Number:+1 (555) 123-4567</a></li>
-              <li><a href="#"></a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Follow Us</h4>
-            <div class="social-links">
-              <a href="#"><i class="fab fa-facebook-f"></i></a>
-              <a href="#"><i class="fab fa-twitter"></i></a>
-              <a href="#"><i class="fab fa-instagram"></i></a>
-            </div>
+
+  <footer class="footer">
+    <div class="fcontainer1">
+      <div class="frow1">
+        <div class="footer-col">
+          <h4>Links</h4>
+          <ul> 
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="rent-out.html">Rent Out</a></li>
+            <li><a href="borrow.html">Borrow</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get Help</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Condition</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="#">Email:support@rentandshare.com</a></li>
+            <li><a href="#">Contact Number:+1 (555) 123-4567</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
           </div>
         </div>
       </div>
-    </footer>
+    </div>
+  </footer>
   
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-   
-  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
+    crossorigin="anonymous"></script>
 </body>
 </html>
